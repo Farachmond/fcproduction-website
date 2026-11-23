@@ -37,7 +37,10 @@ export default function Footer() {
     <footer className="relative py-10 px-6 lg:px-12" style={{ background: "var(--bg-secondary)", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
         <Image src="/logo.png" alt="FC Production" width={80} height={32} className="h-8 w-auto" style={{ opacity: 0.7 }} />
-        <p className="section-label">© {year} Farachmond. Alle rechten voorbehouden.</p>
+        <div className="flex flex-col items-center gap-2 text-center">
+          <p className="section-label">© {year} Farachmond. Alle rechten voorbehouden.</p>
+          <p className="section-label" style={{ color: "rgba(255,255,255,0.4)" }}>KvK 42227804</p>
+        </div>
         <div className="flex items-center gap-5">
           {socials.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"

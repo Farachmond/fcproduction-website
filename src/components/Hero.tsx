@@ -34,9 +34,45 @@ function useIsMobile() {
   return isMobile;
 }
 
+/**
+ * Achtergrondvideo die ook op iPhone/Safari start.
+ * - React zet `muted` niet als HTML-attribuut, en zonder dat attribuut weigert iOS
+ *   automatisch afspelen. Daarom zetten we het hier zelf en starten we play().
+ * - In de energiebesparingsmodus blokkeert iOS autoplay helemaal: dan tonen we de
+ *   poster (zonder het grijze play-icoon) en starten we bij de eerste aanraking/scroll.
+ */
+function useBackgroundVideo() {
+  const ref = React.useRef<HTMLVideoElement>(null);
+  React.useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    v.setAttribute("webkit-playsinline", "");
+    const tryPlay = () => { v.play().catch(() => {}); };
+    tryPlay();
+    const events = ["touchstart", "pointerdown", "scroll", "keydown"] as const;
+    const onInteract = () => {
+      tryPlay();
+      events.forEach((e) => window.removeEventListener(e, onInteract));
+    };
+    events.forEach((e) => window.addEventListener(e, onInteract, { passive: true, once: true }));
+    const onVisible = () => { if (!document.hidden) tryPlay(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, onInteract));
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, []);
+  return ref;
+}
+
 export default function Hero() {
   const reduceMotion = useReducedMotion();
   const isMobile = useIsMobile();
+  const videoRef = useBackgroundVideo();
   return (
     <section id="home" className="relative h-screen w-full overflow-hidden flex items-center justify-center">
 
@@ -48,12 +84,20 @@ export default function Hero() {
         transition={{ duration: (reduceMotion || isMobile) ? 0.4 : 2.5, ease: [0.22, 1, 0.36, 1] }}
       >
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
+          preload="auto"
+          poster="/hero-bg.jpg"
+          disablePictureInPicture
+          disableRemotePlayback
+          controls={false}
+          aria-hidden="true"
+          tabIndex={-1}
           src="/hero-bg-mobile.mp4"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="hero-bg-video absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
       </motion.div>
 

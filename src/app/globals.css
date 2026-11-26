@@ -171,3 +171,13 @@ img {
   height: 60px;
   background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.3), transparent);
 }
+
+/* iOS Safari: verberg het grijze play-icoon op de achtergrondvideo (o.a. in energiebesparingsmodus) */
+.hero-bg-video::-webkit-media-controls,
+.hero-bg-video::-webkit-media-controls-panel,
+.hero-bg-video::-webkit-media-controls-play-button,
+.hero-bg-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+}

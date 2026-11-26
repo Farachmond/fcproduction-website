@@ -35,14 +35,15 @@ function useIsMobile() {
 }
 
 /**
- * Achtergrondvideo die ook op iPhone/Safari start.
- * - React zet `muted` niet als HTML-attribuut, en zonder dat attribuut weigert iOS
- *   automatisch afspelen. Daarom zetten we het hier zelf en starten we play().
- * - In de energiebesparingsmodus blokkeert iOS autoplay helemaal: dan tonen we de
- *   poster (zonder het grijze play-icoon) en starten we bij de eerste aanraking/scroll.
+ * Achtergrondvideo die altijd beweegt, ook op iPhone in de energiebesparingsmodus.
+ * - React zet `muted` niet als HTML-attribuut; zonder dat attribuut weigert iOS autoplay.
+ *   Daarom zetten we het hier zelf en starten we play().
+ * - In de energiebesparingsmodus blokkeert iOS elke video-autoplay. Dan wisselen we naar
+ *   een bewegende afbeelding (animated WebP) van dezelfde clip: die mag iOS wel afspelen.
  */
 function useBackgroundVideo() {
   const ref = React.useRef<HTMLVideoElement>(null);
+  const [fallback, setFallback] = React.useState(false);
   React.useEffect(() => {
     const v = ref.current;
     if (!v) return;
@@ -51,28 +52,23 @@ function useBackgroundVideo() {
     v.setAttribute("muted", "");
     v.setAttribute("playsinline", "");
     v.setAttribute("webkit-playsinline", "");
-    const tryPlay = () => { v.play().catch(() => {}); };
-    tryPlay();
-    const events = ["touchstart", "pointerdown", "scroll", "keydown"] as const;
-    const onInteract = () => {
-      tryPlay();
-      events.forEach((e) => window.removeEventListener(e, onInteract));
-    };
-    events.forEach((e) => window.addEventListener(e, onInteract, { passive: true, once: true }));
-    const onVisible = () => { if (!document.hidden) tryPlay(); };
-    document.addEventListener("visibilitychange", onVisible);
-    return () => {
-      events.forEach((e) => window.removeEventListener(e, onInteract));
-      document.removeEventListener("visibilitychange", onVisible);
-    };
+    let done = false;
+    const useImage = () => { if (!done) { done = true; setFallback(true); } };
+    const onPlaying = () => { done = true; };
+    v.addEventListener("playing", onPlaying);
+    const p = v.play();
+    if (p && typeof p.catch === "function") p.catch(useImage);
+    // Sommige iOS-versies weigeren zonder foutmelding: na 1,5 s nog stil = afbeelding gebruiken.
+    const timer = window.setTimeout(() => { if (v.paused) useImage(); }, 1500);
+    return () => { window.clearTimeout(timer); v.removeEventListener("playing", onPlaying); };
   }, []);
-  return ref;
+  return { ref, fallback };
 }
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
   const isMobile = useIsMobile();
-  const videoRef = useBackgroundVideo();
+  const { ref: videoRef, fallback: showAnimatedImage } = useBackgroundVideo();
   return (
     <section id="home" className="relative h-screen w-full overflow-hidden flex items-center justify-center">
 
@@ -98,7 +94,18 @@ export default function Hero() {
           tabIndex={-1}
           src="/hero-bg-mobile.mp4"
           className="hero-bg-video absolute inset-0 w-full h-full object-cover pointer-events-none"
+          style={{ opacity: showAnimatedImage ? 0 : 1 }}
         />
+        {showAnimatedImage && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src="/hero-bg-anim.webp"
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          />
+        )}
       </motion.div>
 
       {/* Atmospheric bokeh orbs — desktop only (CSS hides on mobile) */}

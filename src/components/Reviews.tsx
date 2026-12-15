@@ -90,65 +90,198 @@ export default function Reviews() {
   );
 }
 
-/* ---------- Horizontaal schuivende kaarten ---------- */
+/* ---------- Automatisch doorlopende reviewbalk ---------- */
+
+const AUTO_SPEED = 35; // pixels per seconde
+
+function ReviewCard({ review: r }: { review: PublicReview }) {
+  return (
+    <article className="glass-card rounded-sm flex-shrink-0 flex flex-col p-6 md:p-7 w-[280px] md:w-[340px]">
+      <Stars value={r.rating} />
+      <p className="text-sm leading-relaxed text-white/80 mt-4 mb-6 flex-1 whitespace-pre-line">&ldquo;{r.body}&rdquo;</p>
+      <div className="pt-4" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+        <p className="text-white font-bold text-sm">{r.name}</p>
+        {r.company && <p className="section-label mt-1" style={{ fontSize: "0.55rem" }}>{r.company}</p>}
+        <p className="text-xs mt-2" style={{ color: "rgba(161,161,170,0.6)" }}>{fmtDate(r.created_at)}</p>
+      </div>
+    </article>
+  );
+}
 
 function ReviewRow({ reviews }: { reviews: PublicReview[] }) {
-  const scroller = useRef<HTMLDivElement>(null);
-  const scrollBy = (dir: number) => {
-    const el = scroller.current;
-    if (el) el.scrollBy({ left: dir * Math.min(el.clientWidth * 0.8, 680), behavior: "smooth" });
+  // Met één of twee reviews zou je steeds dezelfde kaart naast zichzelf zien.
+  if (reviews.length < 3) {
+    return (
+      <div className="flex flex-wrap justify-center gap-3 py-3 px-6">
+        {reviews.map((r) => <ReviewCard key={r.id} review={r} />)}
+      </div>
+    );
+  }
+  return <ReviewMarquee reviews={reviews} />;
+}
+
+function ReviewMarquee({ reviews }: { reviews: PublicReview[] }) {
+  const viewport = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const group = useRef<HTMLDivElement>(null);
+  const [copies, setCopies] = useState(2);
+  const motionState = useRef({ pos: 0, glide: 0, velocity: 0, focus: false, dragging: false });
+
+  // Genoeg kopieën om ook brede schermen naadloos te vullen
+  useEffect(() => {
+    const measure = () => {
+      const view = viewport.current?.clientWidth ?? 0;
+      const width = group.current?.offsetWidth ?? 0;
+      if (width) setCopies(Math.ceil(view / width) + 1);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (viewport.current) observer.observe(viewport.current);
+    if (group.current) observer.observe(group.current);
+    return () => observer.disconnect();
+  }, [reviews]);
+
+  useEffect(() => {
+    const view = viewport.current;
+    if (!view) return;
+    const s = motionState.current;
+    let frame = 0;
+    let last = 0;
+
+    const tick = (now: number) => {
+      const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+      last = now;
+      if (!s.dragging) {
+        // Pijlknoppen: vloeiend naar het doel
+        const step = s.glide * (1 - Math.exp(-dt * 7));
+        s.pos += step;
+        s.glide = Math.abs(s.glide - step) < 0.3 ? 0 : s.glide - step;
+        // Uitrollen na een veeg
+        s.pos += s.velocity * dt;
+        s.velocity = Math.abs(s.velocity) < 5 ? 0 : s.velocity * Math.exp(-dt * 4);
+        // Loopt altijd door, net als de foto's; alleen toetsenbordfocus zet hem stil
+        if (!s.focus) s.pos += AUTO_SPEED * dt;
+      }
+      const width = group.current?.offsetWidth ?? 0;
+      if (width && track.current) {
+        s.pos = ((s.pos % width) + width) % width;
+        track.current.style.transform = `translate3d(${-s.pos}px, 0, 0)`;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+
+    // Alleen rekenen zolang de balk in beeld is
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (entry.isIntersecting) frame = requestAnimationFrame(tick);
+    });
+    observer.observe(view);
+
+    // Horizontaal scrollen met trackpad
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      s.pos += e.deltaX;
+      s.velocity = 0;
+    };
+    view.addEventListener("wheel", onWheel, { passive: false });
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      view.removeEventListener("wheel", onWheel);
+    };
+  }, []);
+
+  const move = (dir: number) => {
+    const s = motionState.current;
+    const card = group.current?.querySelector("article");
+    s.velocity = 0;
+    s.glide += dir * ((card?.offsetWidth ?? 340) + 12);
+  };
+
+  const drag = useRef({ x: 0, t: 0 });
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    const s = motionState.current;
+    s.dragging = true;
+    s.velocity = 0;
+    s.glide = 0;
+    drag.current = { x: e.clientX, t: e.timeStamp };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const s = motionState.current;
+    if (!s.dragging) return;
+    const dx = drag.current.x - e.clientX;
+    const dt = Math.max(e.timeStamp - drag.current.t, 1) / 1000;
+    s.pos += dx;
+    s.velocity = Math.max(-2500, Math.min(2500, s.velocity * 0.6 + (dx / dt) * 0.4));
+    drag.current = { x: e.clientX, t: e.timeStamp };
+    if (track.current) track.current.style.transform = `translate3d(${-s.pos}px, 0, 0)`;
+  };
+  const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    const s = motionState.current;
+    if (!s.dragging) return;
+    s.dragging = false;
+    if (e.timeStamp - drag.current.t > 80) s.velocity = 0;
   };
 
   return (
-    <div className="relative">
+    <motion.div
+      className="relative"
+      initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.6 }}
+    >
       <div
-        ref={scroller}
-        className="flex gap-3 overflow-x-auto snap-x snap-mandatory py-3 px-6 lg:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        ref={viewport}
+        className="overflow-hidden py-3 select-none cursor-grab active:cursor-grabbing"
         style={{
+          touchAction: "pan-y",
           maskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
           WebkitMaskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
         }}
+        role="region"
         tabIndex={0}
         aria-label="Reviews"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onFocus={(e) => { motionState.current.focus = e.currentTarget.matches(":focus-visible"); }}
+        onBlur={() => { motionState.current.focus = false; }}
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          e.preventDefault();
+          move(e.key === "ArrowRight" ? 1 : -1);
+        }}
       >
-        {reviews.map((r, i) => (
-          <motion.article
-            key={r.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.06 }}
-            className="glass-card rounded-sm flex-shrink-0 snap-start flex flex-col p-6 md:p-7 w-[280px] md:w-[340px]"
-          >
-            <Stars value={r.rating} />
-            <p className="text-sm leading-relaxed text-white/80 mt-4 mb-6 flex-1 whitespace-pre-line">&ldquo;{r.body}&rdquo;</p>
-            <div className="pt-4" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-              <p className="text-white font-bold text-sm">{r.name}</p>
-              {r.company && <p className="section-label mt-1" style={{ fontSize: "0.55rem" }}>{r.company}</p>}
-              <p className="text-xs mt-2" style={{ color: "rgba(161,161,170,0.6)" }}>{fmtDate(r.created_at)}</p>
+        <div ref={track} className="flex w-max" style={{ willChange: "transform" }}>
+          {Array.from({ length: copies }, (_, c) => (
+            <div key={c} ref={c === 0 ? group : undefined} className="flex gap-3 pr-3 flex-shrink-0" aria-hidden={c > 0 || undefined}>
+              {reviews.map((r) => <ReviewCard key={r.id} review={r} />)}
             </div>
-          </motion.article>
-        ))}
-      </div>
-
-      {reviews.length > 1 && (
-        <div className="hidden md:flex justify-center gap-2 mt-6">
-          {[-1, 1].map((dir) => (
-            <button
-              key={dir}
-              onClick={() => scrollBy(dir)}
-              aria-label={dir < 0 ? "Vorige reviews" : "Volgende reviews"}
-              className="w-10 h-10 border flex items-center justify-center transition-colors duration-300 text-white/50 hover:text-white"
-              style={{ borderColor: "rgba(255,255,255,0.15)" }}
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} style={{ transform: dir < 0 ? "rotate(180deg)" : undefined }}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
           ))}
         </div>
-      )}
-    </div>
+      </div>
+
+      <div className="hidden md:flex justify-center gap-2 mt-6">
+        {[-1, 1].map((dir) => (
+          <button
+            key={dir}
+            onClick={() => move(dir)}
+            aria-label={dir < 0 ? "Vorige reviews" : "Volgende reviews"}
+            className="w-10 h-10 border flex items-center justify-center transition-colors duration-300 text-white/50 hover:text-white"
+            style={{ borderColor: "rgba(255,255,255,0.15)" }}
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} style={{ transform: dir < 0 ? "rotate(180deg)" : undefined }}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        ))}
+      </div>
+    </motion.div>
   );
 }
 

@@ -12,10 +12,12 @@ export default function Home() {
       <Nav />
       <Hero />
       <Projects />
+      <div className="section-fade fade-to-light" aria-hidden="true" />
       {/* Reviews verschijnen zodra de database is gekoppeld in Vercel */}
       {process.env.SUPABASE_URL ? <Reviews /> : null}
       <About />
       <Contact />
+      <div className="section-fade fade-to-dark" aria-hidden="true" />
       <Footer />
     </main>
   );

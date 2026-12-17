@@ -10,15 +10,15 @@ export default function About() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="about" ref={ref} className="relative py-32 px-6 lg:px-12 overflow-hidden"
+    <section id="about" ref={ref} className="theme-light relative py-32 px-6 lg:px-12 overflow-hidden"
       style={{ background: "var(--bg)" }}>
 
       {/* Bokeh */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full blur-[150px] pointer-events-none bokeh-b"
-        style={{ background: "rgba(255,255,255,0.03)" }} aria-hidden="true" />
+        style={{ background: "rgba(var(--ink),0.03)" }} aria-hidden="true" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full blur-[120px] pointer-events-none bokeh-c"
-        style={{ background: "rgba(255,255,255,0.02)" }} aria-hidden="true" />
-      <div className="absolute inset-x-0 top-0 h-px" style={{ background: "rgba(255,255,255,0.06)" }} aria-hidden="true" />
+        style={{ background: "rgba(var(--ink),0.02)" }} aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-px" style={{ background: "rgba(var(--ink),0.06)" }} aria-hidden="true" />
 
       <div className="max-w-7xl mx-auto">
 
@@ -61,7 +61,7 @@ export default function About() {
             </div>
             {/* Offset border */}
             <div className="absolute -bottom-4 -right-4 w-full h-full border pointer-events-none"
-              style={{ borderColor: "rgba(255,255,255,0.1)" }} />
+              style={{ borderColor: "rgba(var(--ink),0.1)" }} />
           </motion.div>
 
           {/* Right: text */}
@@ -72,7 +72,7 @@ export default function About() {
           >
             <h3 className="text-white font-black text-5xl md:text-6xl uppercase mb-8" style={{ lineHeight: 0.9, letterSpacing: "-0.02em" }}>
               Creëren<br />
-              <span style={{ color: "rgba(255,255,255,0.2)" }}>Visuele</span><br />
+              <span style={{ color: "rgba(var(--ink),0.2)" }}>Visuele</span><br />
               Verhalen
             </h3>
 
@@ -96,9 +96,9 @@ export default function About() {
             >
               <a href="#contact"
                 className="inline-flex items-center gap-3 px-8 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
-                style={{ background: "#fff", color: "#000", borderColor: "#fff" }}
-                onMouseEnter={(e) => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = "#fff"; }}
-                onMouseLeave={(e) => { const el = e.currentTarget; el.style.background = "#fff"; el.style.color = "#000"; }}
+                style={{ background: "rgb(var(--ink))", color: "rgb(var(--paper))", borderColor: "rgb(var(--ink))" }}
+                onMouseEnter={(e) => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = "rgb(var(--ink))"; }}
+                onMouseLeave={(e) => { const el = e.currentTarget; el.style.background = "rgb(var(--ink))"; el.style.color = "rgb(var(--paper))"; }}
               >Werk Met Mij</a>
             </motion.div>
           </motion.div>

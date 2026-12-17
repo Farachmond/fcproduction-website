@@ -25,8 +25,8 @@ export default function Reviews() {
   useEffect(() => { load(); }, [load]);
 
   return (
-    <section id="reviews" ref={ref} className="relative py-24 md:py-32 overflow-hidden" style={{ background: "var(--bg)" }}>
-      <div className="absolute inset-x-0 top-0 h-px" style={{ background: "rgba(255,255,255,0.06)" }} aria-hidden="true" />
+    <section id="reviews" ref={ref} className="theme-light relative py-24 md:py-32 overflow-hidden" style={{ background: "var(--bg)" }}>
+      <div className="absolute inset-x-0 top-0 h-px" style={{ background: "rgba(var(--ink),0.06)" }} aria-hidden="true" />
 
       <div className="px-6 lg:px-12 max-w-7xl mx-auto text-center">
         <p className="section-label mb-3 md:mb-6">Wat Klanten Zeggen</p>
@@ -67,9 +67,9 @@ export default function Reviews() {
           onClick={() => setFormOpen((o) => !o)}
           aria-expanded={formOpen}
           className="inline-flex items-center px-8 py-4 text-xs font-semibold tracking-widest uppercase transition-all duration-300 border"
-          style={{ color: formOpen ? "#fff" : "rgba(255,255,255,0.5)", borderColor: formOpen ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.15)" }}
-          onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.5)"; e.currentTarget.style.color = "#fff"; }}
-          onMouseLeave={(e) => { if (!formOpen) { e.currentTarget.style.borderColor = "rgba(255,255,255,0.15)"; e.currentTarget.style.color = "rgba(255,255,255,0.5)"; } }}
+          style={{ color: formOpen ? "rgb(var(--ink))" : "rgba(var(--ink),0.5)", borderColor: formOpen ? "rgba(var(--ink),0.5)" : "rgba(var(--ink),0.15)" }}
+          onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(var(--ink),0.5)"; e.currentTarget.style.color = "rgb(var(--ink))"; }}
+          onMouseLeave={(e) => { if (!formOpen) { e.currentTarget.style.borderColor = "rgba(var(--ink),0.15)"; e.currentTarget.style.color = "rgba(var(--ink),0.5)"; } }}
         >
           {formOpen ? "Sluiten" : "Schrijf Een Review"}
         </button>
@@ -99,7 +99,7 @@ function ReviewCard({ review: r }: { review: PublicReview }) {
     <article className="glass-card rounded-sm flex-shrink-0 flex flex-col p-6 md:p-7 w-[280px] md:w-[340px]">
       <Stars value={r.rating} />
       <p className="text-sm leading-relaxed text-white/80 mt-4 mb-6 flex-1 whitespace-pre-line">&ldquo;{r.body}&rdquo;</p>
-      <div className="pt-4" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+      <div className="pt-4" style={{ borderTop: "1px solid rgba(var(--ink),0.08)" }}>
         <p className="text-white font-bold text-sm">{r.name}</p>
         {r.company && <p className="section-label mt-1" style={{ fontSize: "0.55rem" }}>{r.company}</p>}
         <p className="text-xs mt-2" style={{ color: "rgba(161,161,170,0.6)" }}>{fmtDate(r.created_at)}</p>
@@ -273,7 +273,7 @@ function ReviewMarquee({ reviews }: { reviews: PublicReview[] }) {
             onClick={() => move(dir)}
             aria-label={dir < 0 ? "Vorige reviews" : "Volgende reviews"}
             className="w-10 h-10 border flex items-center justify-center transition-colors duration-300 text-white/50 hover:text-white"
-            style={{ borderColor: "rgba(255,255,255,0.15)" }}
+            style={{ borderColor: "rgba(var(--ink),0.15)" }}
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} style={{ transform: dir < 0 ? "rotate(180deg)" : undefined }}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -414,7 +414,7 @@ function ReviewForm({ onPublished }: { onPublished: () => void }) {
             <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} ${n === 1 ? "ster" : "sterren"}`}
               onClick={() => setRating(n)} onMouseEnter={() => setHover(n)}
               className="p-1 transition-transform duration-200 hover:scale-110">
-              <svg viewBox="0 0 24 24" width={22} height={22} fill={n <= shown ? "#fff" : "rgba(255,255,255,0.15)"} style={{ transition: "fill 0.2s" }}>
+              <svg viewBox="0 0 24 24" width={22} height={22} fill={n <= shown ? "rgb(var(--ink))" : "rgba(var(--ink),0.15)"} style={{ transition: "fill 0.2s" }}>
                 <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
               </svg>
             </button>
@@ -438,7 +438,7 @@ function ReviewForm({ onPublished }: { onPublished: () => void }) {
 
       <button type="submit" disabled={state === "sending"}
         className="w-full flex items-center justify-center gap-3 px-8 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
-        style={{ background: state === "sending" ? "transparent" : "#fff", color: state === "sending" ? "rgba(255,255,255,0.5)" : "#000", borderColor: "#fff", cursor: state === "sending" ? "not-allowed" : "pointer" }}>
+        style={{ background: state === "sending" ? "transparent" : "rgb(var(--ink))", color: state === "sending" ? "rgba(var(--ink),0.5)" : "rgb(var(--paper))", borderColor: "rgb(var(--ink))", cursor: state === "sending" ? "not-allowed" : "pointer" }}>
         {state === "sending" ? "Versturen..." : "Review Plaatsen"}
       </button>
     </form>

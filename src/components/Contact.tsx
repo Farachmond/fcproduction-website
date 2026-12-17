@@ -47,13 +47,13 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" ref={ref} className="relative py-32 px-6 lg:px-12 overflow-hidden"
+    <section id="contact" ref={ref} className="theme-light relative py-32 px-6 lg:px-12 overflow-hidden"
       style={{ background: "var(--bg)" }}>
 
       {/* Bokeh */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full blur-[150px] pointer-events-none bokeh-a"
-        style={{ background: "rgba(255,255,255,0.03)" }} aria-hidden="true" />
-      <div className="absolute inset-x-0 top-0 h-px" style={{ background: "rgba(255,255,255,0.06)" }} aria-hidden="true" />
+        style={{ background: "rgba(var(--ink),0.03)" }} aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-px" style={{ background: "rgba(var(--ink),0.06)" }} aria-hidden="true" />
 
       <div className="max-w-3xl mx-auto text-center">
 
@@ -87,16 +87,16 @@ export default function Contact() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="flex-1 bg-transparent px-5 py-4 text-sm text-white placeholder:text-white/20 focus:outline-none transition-all duration-300 glass-card"
-            onFocus={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.3)"; }}
-            onBlur={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}
+            onFocus={(e) => { e.currentTarget.style.borderColor = "rgba(var(--ink),0.3)"; }}
+            onBlur={(e) => { e.currentTarget.style.borderColor = "rgba(var(--ink),0.08)"; }}
           />
           <button
             type="button"
             onClick={handleQuickConnect}
             className="whitespace-nowrap px-6 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
-            style={{ background: "#fff", color: "#000", borderColor: "#fff" }}
-            onMouseEnter={(e) => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = "#fff"; }}
-            onMouseLeave={(e) => { const el = e.currentTarget; el.style.background = "#fff"; el.style.color = "#000"; }}
+            style={{ background: "rgb(var(--ink))", color: "rgb(var(--paper))", borderColor: "rgb(var(--ink))" }}
+            onMouseEnter={(e) => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = "rgb(var(--ink))"; }}
+            onMouseLeave={(e) => { const el = e.currentTarget; el.style.background = "rgb(var(--ink))"; el.style.color = "rgb(var(--paper))"; }}
           >Connect</button>
         </motion.div>
 
@@ -137,15 +137,15 @@ export default function Contact() {
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
               className="w-full bg-transparent text-white/80 px-5 py-4 text-sm resize-none focus:outline-none transition-all duration-300 placeholder:text-white/20 glass-card"
-              onFocus={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.3)"; }}
-              onBlur={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}
+              onFocus={(e) => { e.currentTarget.style.borderColor = "rgba(var(--ink),0.3)"; }}
+              onBlur={(e) => { e.currentTarget.style.borderColor = "rgba(var(--ink),0.08)"; }}
             />
             <button type="submit"
               disabled={sending}
               className="w-full flex items-center justify-center gap-3 px-8 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
-              style={{ background: sending ? "transparent" : "#fff", color: sending ? "rgba(255,255,255,0.5)" : "#000", borderColor: "#fff", cursor: sending ? "not-allowed" : "pointer" }}
-              onMouseEnter={(e) => { if (!sending) { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = "#fff"; } }}
-              onMouseLeave={(e) => { if (!sending) { const el = e.currentTarget; el.style.background = "#fff"; el.style.color = "#000"; } }}
+              style={{ background: sending ? "transparent" : "rgb(var(--ink))", color: sending ? "rgba(var(--ink),0.5)" : "rgb(var(--paper))", borderColor: "rgb(var(--ink))", cursor: sending ? "not-allowed" : "pointer" }}
+              onMouseEnter={(e) => { if (!sending) { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = "rgb(var(--ink))"; } }}
+              onMouseLeave={(e) => { if (!sending) { const el = e.currentTarget; el.style.background = "rgb(var(--ink))"; el.style.color = "rgb(var(--paper))"; } }}
             >
               {sending ? "Versturen..." : "Verstuur Bericht"}
               {!sending && (
@@ -205,8 +205,8 @@ function Field({ label, value, onChange, type = "text", required = false, placeh
       type={type} value={value} onChange={(e) => onChange(e.target.value)}
       required={required} placeholder={placeholder ?? label}
       className="w-full bg-transparent text-white/80 px-5 py-4 text-sm focus:outline-none transition-all duration-300 placeholder:text-white/20 glass-card"
-      onFocus={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.3)"; }}
-      onBlur={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}
+      onFocus={(e) => { e.currentTarget.style.borderColor = "rgba(var(--ink),0.3)"; }}
+      onBlur={(e) => { e.currentTarget.style.borderColor = "rgba(var(--ink),0.08)"; }}
     />
   );
 }

@@ -260,18 +260,21 @@ img {
   .theme-light[data-watermark]::after { -webkit-text-stroke-width: 0.6px; bottom: 0; }
 }
 
-/* Zachte overgang tussen de donkere en de lichte delen */
-.section-fade { height: 140px; margin: -1px 0; position: relative; z-index: 1; pointer-events: none; }
-@media (min-width: 768px) { .section-fade { height: 240px; } }
+/* Zachte overgang tussen de donkere en de lichte delen.
+   Het lichte uiteinde loopt doorzichtig uit over de lege rand van de lichte sectie, zodat er geen naad is. */
+.section-fade { --blend: 56px; height: calc(140px + var(--blend)); position: relative; z-index: 1; pointer-events: none; }
+@media (min-width: 768px) { .section-fade { --blend: 72px; height: calc(240px + var(--blend)); } }
 .fade-to-light {
+  margin-bottom: calc(var(--blend) * -1);
   background: linear-gradient(to bottom,
-    #080808 0%, #121211 12%, #2a2927 26%, #55534f 42%,
-    #8d8a85 58%, #bfbcb6 74%, #e3e0da 88%, #f4f2ee 100%);
+    #080808 0%, #121211 10%, #2a2927 22%, #55534f 36%,
+    #8d8a85 50%, #bfbcb6 63%, #e3e0da 74%, rgba(244,242,238,0.9) 80%, rgba(244,242,238,0) 100%);
 }
 .fade-to-dark {
+  margin-top: calc(var(--blend) * -1);
   background: linear-gradient(to bottom,
-    #f4f2ee 0%, #e3e0da 12%, #bfbcb6 26%, #8d8a85 42%,
-    #55534f 58%, #2a2927 74%, #141413 88%, #0d0d0d 100%);
+    rgba(244,242,238,0) 0%, rgba(244,242,238,0.9) 20%, #e3e0da 26%, #bfbcb6 37%, #8d8a85 50%,
+    #55534f 64%, #2a2927 78%, #141413 90%, #0d0d0d 100%);
 }
 
 /* Contactgegevens op de telefoon: nette 2x2-tabel met dunne lijnen */

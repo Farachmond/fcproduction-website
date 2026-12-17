@@ -66,7 +66,7 @@ export default function Reviews() {
         <button
           onClick={() => setFormOpen((o) => !o)}
           aria-expanded={formOpen}
-          className="inline-flex items-center px-8 py-4 text-xs font-semibold tracking-widest uppercase transition-all duration-300 border"
+          className="rounded-full inline-flex items-center px-8 py-4 text-xs font-semibold tracking-widest uppercase transition-all duration-300 border glass-card"
           style={{ color: formOpen ? "rgb(var(--ink))" : "rgba(var(--ink),0.5)", borderColor: formOpen ? "rgba(var(--ink),0.5)" : "rgba(var(--ink),0.15)" }}
           onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(var(--ink),0.5)"; e.currentTarget.style.color = "rgb(var(--ink))"; }}
           onMouseLeave={(e) => { if (!formOpen) { e.currentTarget.style.borderColor = "rgba(var(--ink),0.15)"; e.currentTarget.style.color = "rgba(var(--ink),0.5)"; } }}
@@ -96,7 +96,7 @@ const AUTO_SPEED = 35; // pixels per seconde
 
 function ReviewCard({ review: r }: { review: PublicReview }) {
   return (
-    <article className="glass-card rounded-sm flex-shrink-0 flex flex-col p-6 md:p-7 w-[280px] md:w-[340px]">
+    <article className="glass-card rounded-[22px] flex-shrink-0 flex flex-col p-6 md:p-7 w-[280px] md:w-[340px]">
       <Stars value={r.rating} />
       <p className="text-sm leading-relaxed text-white/80 mt-4 mb-6 flex-1 whitespace-pre-line">&ldquo;{r.body}&rdquo;</p>
       <div className="pt-4" style={{ borderTop: "1px solid rgba(var(--ink),0.08)" }}>
@@ -407,7 +407,7 @@ function ReviewForm({ onPublished }: { onPublished: () => void }) {
         <label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} /></label>
       </div>
 
-      <div className="glass-card px-5 py-4 flex items-center justify-between gap-4">
+      <div className="glass-card rounded-[22px] px-5 py-4 flex items-center justify-between gap-4">
         <span className="text-sm text-white/40">Beoordeling *</span>
         <div className="flex gap-1" role="radiogroup" aria-label="Sterrenbeoordeling" onMouseLeave={() => setHover(0)}>
           {[1, 2, 3, 4, 5].map((n) => (

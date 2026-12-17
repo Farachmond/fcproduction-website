@@ -55,6 +55,17 @@ export default function About() {
                 style={{ objectFit: "cover", objectPosition: "center 45%" }}
               />
             </div>
+            {/* Derde foto: in de studio, half over de linkerbovenhoek */}
+            <div className="absolute -top-6 left-3 md:-top-10 md:-left-6 w-[52%] md:w-[55%] aspect-[4/3] overflow-hidden rounded-2xl md:rounded-[22px] glass-photo"
+              style={{ border: "5px solid rgba(255,255,255,0.75)", background: "#111" }}>
+              <Image
+                src="/about-studio.jpg"
+                alt="Farachmond achter een studiocamera"
+                fill
+                sizes="(max-width: 1024px) 55vw, 28vw"
+                style={{ objectFit: "cover", objectPosition: "70% 30%" }}
+              />
+            </div>
             {/* Tweede foto: aan het werk, half over de grote foto */}
             <div className="absolute -bottom-8 right-3 md:-bottom-10 md:-right-6 w-[38%] md:w-[40%] aspect-[2/3] overflow-hidden rounded-2xl md:rounded-[22px] glass-photo"
               style={{ border: "5px solid rgba(255,255,255,0.75)", background: "#111" }}>

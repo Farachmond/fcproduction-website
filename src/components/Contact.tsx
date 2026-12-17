@@ -47,7 +47,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" ref={ref} data-watermark="FCPRODUCTION" className="theme-light relative py-32 px-6 lg:px-12 overflow-hidden"
+    <section id="contact" ref={ref} data-watermark="FCPRODUCTION" className="theme-light relative py-20 md:py-32 px-6 lg:px-12 overflow-hidden"
       style={{ background: "var(--bg)" }}>
 
       {/* Bokeh */}
@@ -79,21 +79,21 @@ export default function Contact() {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="flex gap-2 mb-16 mt-10"
+          className="flex gap-2 mb-10 md:mb-16 mt-8 md:mt-10"
         >
           <input
             type="email"
             placeholder="Vul je e-mail in"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="flex-1 bg-transparent px-5 py-4 text-sm text-white placeholder:text-white/20 focus:outline-none transition-all duration-300 glass-card"
+            className="flex-1 min-w-0 bg-transparent px-4 md:px-5 py-4 text-sm text-white placeholder:text-white/20 focus:outline-none transition-all duration-300 glass-card"
             onFocus={(e) => { e.currentTarget.style.borderColor = "rgba(var(--ink),0.3)"; }}
             onBlur={(e) => { e.currentTarget.style.borderColor = "rgba(var(--ink),0.08)"; }}
           />
           <button
             type="button"
             onClick={handleQuickConnect}
-            className="whitespace-nowrap px-6 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
+            className="shrink-0 whitespace-nowrap px-4 md:px-6 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
             style={{ background: "rgb(var(--ink))", color: "rgb(var(--paper))", borderColor: "rgb(var(--ink))" }}
             onMouseEnter={(e) => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = "rgb(var(--ink))"; }}
             onMouseLeave={(e) => { const el = e.currentTarget; el.style.background = "rgb(var(--ink))"; el.style.color = "rgb(var(--paper))"; }}
@@ -162,7 +162,7 @@ export default function Contact() {
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.8 }}
-          className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-8"
+          className="mt-12 md:mt-16 grid grid-cols-2 sm:flex sm:flex-row sm:items-center sm:justify-center sm:gap-8 contact-details"
         >
           {[
             { label: "Adres", value: "Den Haag, NL" },
@@ -170,7 +170,7 @@ export default function Contact() {
             { label: "Telefoon", value: "+31 6 16 05 72 28", href: "tel:+31616057228" },
             { label: "WhatsApp", value: "Stuur een bericht", href: "https://wa.me/31616057228" },
           ].map((item) => (
-            <div key={item.label} className="text-center">
+            <div key={item.label} className="text-center py-4 sm:py-0">
               <p className="section-label mb-1">{item.label}</p>
               {item.href ? (
                 <a href={item.href} {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -186,7 +186,7 @@ export default function Contact() {
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 1 }}
-          className="mt-10 flex items-center justify-center gap-3"
+          className="mt-8 md:mt-10 flex items-center justify-center gap-3"
         >
           <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: "#22c55e" }} />
           <span className="text-sm" style={{ color: "var(--text-soft)" }}>Beschikbaar voor freelance — 2026</span>

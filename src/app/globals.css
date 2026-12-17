@@ -259,3 +259,10 @@ img {
 @media (max-width: 767px) {
   .theme-light[data-watermark]::after { -webkit-text-stroke-width: 0.6px; bottom: 0; }
 }
+
+/* Contactgegevens op de telefoon: nette 2x2-tabel met dunne lijnen */
+@media (max-width: 639px) {
+  .contact-details { border-top: 1px solid rgba(var(--ink), 0.08); }
+  .contact-details > div { border-bottom: 1px solid rgba(var(--ink), 0.08); }
+  .contact-details > div:nth-child(odd) { border-right: 1px solid rgba(var(--ink), 0.08); }
+}

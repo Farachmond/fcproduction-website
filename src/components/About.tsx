@@ -10,7 +10,7 @@ export default function About() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="about" ref={ref} data-watermark="FCPRODUCTION" className="theme-light relative py-32 px-6 lg:px-12 overflow-hidden"
+    <section id="about" ref={ref} data-watermark="FCPRODUCTION" className="theme-light relative py-20 md:py-32 px-6 lg:px-12 overflow-hidden"
       style={{ background: "var(--bg)" }}>
 
       {/* Bokeh */}
@@ -27,7 +27,7 @@ export default function About() {
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1 }}
-          className="text-center mb-20"
+          className="text-center mb-10 md:mb-20"
         >
           <p className="section-label mb-6">De Maker</p>
           <h2 className="text-white font-black uppercase" style={{ fontSize: "clamp(3rem, 10vw, 8rem)", lineHeight: 0.9, letterSpacing: "-0.02em" }}>
@@ -36,7 +36,7 @@ export default function About() {
         </motion.div>
 
         {/* Content grid */}
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div className="grid lg:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-center">
 
           {/* Left: portrait */}
           <motion.div
@@ -45,7 +45,7 @@ export default function About() {
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
             className="relative"
           >
-            <div className="relative aspect-[3/4] overflow-hidden" style={{ background: "#111" }}>
+            <div className="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden" style={{ background: "#111" }}>
               <Image
                 src="/about-photo.jpg"
                 alt="Farachmond"
@@ -60,7 +60,7 @@ export default function About() {
               }} />
             </div>
             {/* Offset border */}
-            <div className="absolute -bottom-4 -right-4 w-full h-full border pointer-events-none"
+            <div className="hidden md:block absolute -bottom-4 -right-4 w-full h-full border pointer-events-none"
               style={{ borderColor: "rgba(var(--ink),0.1)" }} />
           </motion.div>
 
@@ -70,20 +70,20 @@ export default function About() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
           >
-            <h3 className="text-white font-black text-5xl md:text-6xl uppercase mb-8" style={{ lineHeight: 0.9, letterSpacing: "-0.02em" }}>
+            <h3 className="text-white font-black text-4xl sm:text-5xl md:text-6xl uppercase mb-6 md:mb-8" style={{ lineHeight: 0.9, letterSpacing: "-0.02em" }}>
               Creëren<br />
               <span style={{ color: "rgba(var(--ink),0.3)" }}>Visuele</span><br />
               Verhalen
             </h3>
 
-            <p className="leading-relaxed mb-4 text-lg" style={{ color: "var(--text-muted)" }}>
+            <p className="leading-relaxed mb-4 text-base md:text-lg" style={{ color: "var(--text-muted)" }}>
               Ik ben een creatieve student en fotograaf/videograaf met een passie voor storytelling, design en content creatie.
             </p>
             <p className="leading-relaxed mb-4 text-sm" style={{ color: "var(--text-soft)" }}>
               Met FCPRODUCTION werk ik aan moderne visuals en projecten waarin sfeer, emotie en creativiteit samenkomen.
               Ik hou ervan om nieuwe ideeën uit te werken en mezelf steeds verder te ontwikkelen binnen video en design.
             </p>
-            <p className="leading-relaxed mb-12 text-sm" style={{ color: "var(--text-soft)" }}>
+            <p className="leading-relaxed mb-8 md:mb-12 text-sm" style={{ color: "var(--text-soft)" }}>
               Mijn doel is om content te maken die professioneel, uniek en impactvol aanvoelt.
             </p>
 
@@ -92,10 +92,10 @@ export default function About() {
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
               transition={{ delay: 0.8 }}
-              className="mt-10"
+              className="mt-6 md:mt-10"
             >
               <a href="#contact"
-                className="inline-flex items-center gap-3 px-8 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-3 px-8 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
                 style={{ background: "rgb(var(--ink))", color: "rgb(var(--paper))", borderColor: "rgb(var(--ink))" }}
                 onMouseEnter={(e) => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = "rgb(var(--ink))"; }}
                 onMouseLeave={(e) => { const el = e.currentTarget; el.style.background = "rgb(var(--ink))"; el.style.color = "rgb(var(--paper))"; }}

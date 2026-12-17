@@ -36,7 +36,7 @@ export default function About() {
         </motion.div>
 
         {/* Content grid */}
-        <div className="grid lg:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-center">
+        <div className="grid lg:grid-cols-2 gap-16 md:gap-20 lg:gap-24 items-center">
 
           {/* Left: portrait */}
           <motion.div
@@ -47,21 +47,25 @@ export default function About() {
           >
             <div className="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden rounded-[28px] glass-photo" style={{ background: "#111" }}>
               <Image
-                src="/about-photo.jpg"
-                alt="Farachmond"
+                src="/about-lens.jpg"
+                alt="Farachmond richt zijn camera recht in de lens"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                style={{ objectFit: "cover", objectPosition: "center top" }}
+                style={{ objectFit: "cover", objectPosition: "center 45%" }}
               />
-              {/* Subtle gradient at bottom */}
-              <div className="absolute bottom-0 inset-x-0 h-1/3" style={{
-                background: "linear-gradient(to top, rgba(8,8,8,0.6), transparent)"
-              }} />
             </div>
-            {/* Offset border */}
-            <div className="hidden absolute -bottom-4 -right-4 w-full h-full border pointer-events-none"
-              style={{ borderColor: "rgba(var(--ink),0.1)" }} />
+            {/* Tweede foto: aan het werk, half over de grote foto */}
+            <div className="absolute -bottom-8 right-3 md:-bottom-10 md:-right-6 w-[38%] md:w-[40%] aspect-[2/3] overflow-hidden rounded-2xl md:rounded-[22px] glass-photo"
+              style={{ border: "5px solid rgba(255,255,255,0.75)", background: "#111" }}>
+              <Image
+                src="/about-camera.jpg"
+                alt="Farachmond filmt tijdens een opdracht"
+                fill
+                sizes="(max-width: 1024px) 40vw, 20vw"
+                style={{ objectFit: "cover", objectPosition: "60% center" }}
+              />
+            </div>
           </motion.div>
 
           {/* Right: text */}

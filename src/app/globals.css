@@ -221,3 +221,41 @@ img {
 .theme-light ::selection { background: rgb(var(--ink)); color: rgb(var(--paper)); }
 /* Bokeh-gloed is gemaakt voor zwart; op licht uit */
 .theme-light .bokeh-a, .theme-light .bokeh-b, .theme-light .bokeh-c { display: none; }
+
+/* Achtergrond voor de lichte secties: warm verloop, papierkorrel en groot watermerk */
+.theme-light { isolation: isolate; }
+.theme-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 60% at 12% 0%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(ellipse 60% 55% at 95% 100%, rgba(214,206,192,0.55) 0%, rgba(214,206,192,0) 65%),
+    radial-gradient(ellipse 45% 40% at 85% 15%, rgba(232,226,215,0.6) 0%, rgba(232,226,215,0) 70%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: auto, auto, auto, 200px 200px;
+}
+.theme-light[data-watermark]::after {
+  content: attr(data-watermark);
+  position: absolute;
+  left: 50%;
+  bottom: -0.12em;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: "Arome", serif;
+  font-size: clamp(5rem, 19vw, 22rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(var(--ink), 0.07);
+  user-select: none;
+}
+/* Dunne lijn waar een lichte sectie op een andere aansluit */
+.theme-light + .theme-light { border-top: 1px solid rgba(var(--ink), 0.06); }
+@media (max-width: 767px) {
+  .theme-light[data-watermark]::after { -webkit-text-stroke-width: 0.6px; bottom: 0; }
+}

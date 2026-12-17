@@ -10,7 +10,7 @@ export default function About() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="about" ref={ref} className="theme-light relative py-32 px-6 lg:px-12 overflow-hidden"
+    <section id="about" ref={ref} data-watermark="FCPRODUCTION" className="theme-light relative py-32 px-6 lg:px-12 overflow-hidden"
       style={{ background: "var(--bg)" }}>
 
       {/* Bokeh */}

@@ -47,7 +47,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" ref={ref} className="theme-light relative py-32 px-6 lg:px-12 overflow-hidden"
+    <section id="contact" ref={ref} data-watermark="FCPRODUCTION" className="theme-light relative py-32 px-6 lg:px-12 overflow-hidden"
       style={{ background: "var(--bg)" }}>
 
       {/* Bokeh */}

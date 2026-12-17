@@ -25,7 +25,7 @@ export default function Reviews() {
   useEffect(() => { load(); }, [load]);
 
   return (
-    <section id="reviews" ref={ref} className="theme-light relative py-24 md:py-32 overflow-hidden" style={{ background: "var(--bg)" }}>
+    <section id="reviews" ref={ref} data-watermark="FCPRODUCTION" className="theme-light relative py-24 md:py-32 overflow-hidden" style={{ background: "var(--bg)" }}>
       <div className="absolute inset-x-0 top-0 h-px" style={{ background: "rgba(var(--ink),0.06)" }} aria-hidden="true" />
 
       <div className="px-6 lg:px-12 max-w-7xl mx-auto text-center">

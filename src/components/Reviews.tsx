@@ -102,7 +102,7 @@ function ReviewCard({ review: r }: { review: PublicReview }) {
       <div className="pt-4" style={{ borderTop: "1px solid rgba(var(--ink),0.08)" }}>
         <p className="text-white font-bold text-sm">{r.name}</p>
         {r.company && <p className="section-label mt-1" style={{ fontSize: "0.55rem" }}>{r.company}</p>}
-        <p className="text-xs mt-2" style={{ color: "rgba(161,161,170,0.6)" }}>{fmtDate(r.created_at)}</p>
+        <p className="text-xs mt-2" style={{ color: "var(--text-soft)" }}>{fmtDate(r.created_at)}</p>
       </div>
     </article>
   );
@@ -434,7 +434,7 @@ function ReviewForm({ onPublished }: { onPublished: () => void }) {
 
       {SITE_KEY && <div ref={widgetEl} className="min-h-[65px]" />}
 
-      {error && <p className="text-sm" role="alert" style={{ color: "#fca5a5" }}>{error}</p>}
+      {error && <p className="text-sm" role="alert" style={{ color: "var(--error)" }}>{error}</p>}
 
       <button type="submit" disabled={state === "sending"}
         className="w-full flex items-center justify-center gap-3 px-8 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"

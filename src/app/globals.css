@@ -20,6 +20,8 @@
   --accent-glow-soft: rgba(255, 255, 255, 0.05);
   --text: #ffffff;
   --text-muted: #a1a1aa;
+  --text-soft: rgba(161, 161, 170, 0.6);
+  --error: #fca5a5;
   --border: rgba(255, 255, 255, 0.06);
   --border-accent: rgba(255, 255, 255, 0.2);
   --glass: rgba(255, 255, 255, 0.03);
@@ -196,6 +198,8 @@ img {
   --bg-secondary: #f4f2ee;
   --text: #0e0e0e;
   --text-muted: #5f5d58;
+  --text-soft: #7a776f;
+  --error: #b42318;
   color: #0e0e0e;
 }
 .theme-light .text-white { color: rgb(var(--ink)); }

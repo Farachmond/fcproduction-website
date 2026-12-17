@@ -72,18 +72,18 @@ export default function About() {
           >
             <h3 className="text-white font-black text-5xl md:text-6xl uppercase mb-8" style={{ lineHeight: 0.9, letterSpacing: "-0.02em" }}>
               Creëren<br />
-              <span style={{ color: "rgba(var(--ink),0.2)" }}>Visuele</span><br />
+              <span style={{ color: "rgba(var(--ink),0.3)" }}>Visuele</span><br />
               Verhalen
             </h3>
 
             <p className="leading-relaxed mb-4 text-lg" style={{ color: "var(--text-muted)" }}>
               Ik ben een creatieve student en fotograaf/videograaf met een passie voor storytelling, design en content creatie.
             </p>
-            <p className="leading-relaxed mb-4 text-sm" style={{ color: "rgba(161,161,170,0.6)" }}>
+            <p className="leading-relaxed mb-4 text-sm" style={{ color: "var(--text-soft)" }}>
               Met FCPRODUCTION werk ik aan moderne visuals en projecten waarin sfeer, emotie en creativiteit samenkomen.
               Ik hou ervan om nieuwe ideeën uit te werken en mezelf steeds verder te ontwikkelen binnen video en design.
             </p>
-            <p className="leading-relaxed mb-12 text-sm" style={{ color: "rgba(161,161,170,0.6)" }}>
+            <p className="leading-relaxed mb-12 text-sm" style={{ color: "var(--text-soft)" }}>
               Mijn doel is om content te maken die professioneel, uniek en impactvol aanvoelt.
             </p>
 

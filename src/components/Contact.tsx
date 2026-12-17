@@ -189,7 +189,7 @@ export default function Contact() {
           className="mt-10 flex items-center justify-center gap-3"
         >
           <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: "#22c55e" }} />
-          <span className="text-sm" style={{ color: "rgba(161,161,170,0.5)" }}>Beschikbaar voor freelance — 2026</span>
+          <span className="text-sm" style={{ color: "var(--text-soft)" }}>Beschikbaar voor freelance — 2026</span>
         </motion.div>
       </div>
     </section>

@@ -107,15 +107,15 @@ const projects = [
   },
 ];
 
-const photos: { src: string; alt: string }[] = [
-  { src: "/photos/img_0557.jpg", alt: "Foto" },
-  { src: "/photos/398a9854.jpg", alt: "Foto" },
-  { src: "/photos/facu-2025-09-17-066.jpg", alt: "Foto" },
-  { src: "/photos/398a9840.jpg", alt: "Foto" },
-  { src: "/photos/img_0633.jpg", alt: "Foto" },
-  { src: "/photos/398a9865.jpg", alt: "Foto" },
-  { src: "/photos/facu-2025-09-17-055.jpg", alt: "Foto" },
-  { src: "/photos/398a9850.jpg", alt: "Foto" },
+const photos: { src: string; alt: string; title: string; label: string }[] = [
+  { src: "/photos/img_0557.jpg", alt: "Bruidspaar tussen de hortensia's", title: "Trouwshoot", label: "Bruiloft" },
+  { src: "/photos/398a9854.jpg", alt: "Zwart-wit portret met koptelefoon", title: "Studio portret", label: "Portret · Zwart-wit" },
+  { src: "/photos/facu-2025-09-17-066.jpg", alt: "Danser in beweging", title: "In beweging", label: "Creatief · Lange sluitertijd" },
+  { src: "/photos/398a9840.jpg", alt: "Low-key portret met zijlicht", title: "Low-key portret", label: "Portret · Studio" },
+  { src: "/photos/img_0633.jpg", alt: "Oude pick-up in een kleurrijke straat", title: "Straatbeeld", label: "Straatfotografie" },
+  { src: "/photos/398a9865.jpg", alt: "Portret in grijze hoodie", title: "Studio portret", label: "Portret · Studio" },
+  { src: "/photos/facu-2025-09-17-055.jpg", alt: "Portret in beweging met koptelefoon", title: "In beweging", label: "Creatief · Lange sluitertijd" },
+  { src: "/photos/398a9850.jpg", alt: "Zwart-wit portret met hard licht", title: "Zwart-wit portret", label: "Portret · Zwart-wit" },
 ];
 
 export default function Projects() {
@@ -150,6 +150,11 @@ export default function Projects() {
             <div key={i} className="flex-shrink-0 aspect-square overflow-hidden rounded-2xl relative shadow-lg"
               style={{ width: isMobile ? "160px" : "288px" }}>
               <Image src={photo.src} alt={photo.alt} width={400} height={400} className="w-full h-full object-cover" draggable={false} />
+              <div className="absolute inset-x-0 bottom-0 pointer-events-none p-3 md:p-5 pt-12 md:pt-16"
+                style={{ background: "linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0))" }}>
+                <p className="tracking-widest uppercase mb-1" style={{ color: "rgba(255,255,255,0.6)", fontSize: isMobile ? "0.5rem" : "0.6rem" }}>{photo.label}</p>
+                <p className="font-bold" style={{ color: "#fff", fontSize: isMobile ? "0.75rem" : "1.05rem", lineHeight: 1.2 }}>{photo.title}</p>
+              </div>
               <div
                 className="absolute inset-0 z-10 cursor-pointer"
                 onClick={() => setActivePhoto(photo.src)}

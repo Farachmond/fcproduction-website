@@ -63,8 +63,8 @@ export default function Nav() {
       transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
       className="fixed top-0 inset-x-0 z-50 transition-all duration-700"
       style={scrolled ? {
-        background: "rgba(8,8,8,0.85)",
-        backdropFilter: "blur(20px)",
+        /* Geen backdrop-blur: die flikkert zwart boven de glazen panelen als je over een foto beweegt */
+        background: "rgba(16,16,16,0.95)",
         borderBottom: "1px solid rgba(255,255,255,0.06)"
       } : {}}
     >

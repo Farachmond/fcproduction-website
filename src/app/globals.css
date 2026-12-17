@@ -298,7 +298,7 @@ img {
 
 /* Contactgegevens op de telefoon: nette 2x2-tabel met dunne lijnen */
 @media (max-width: 639px) {
-  .contact-details > div { border-bottom: 1px solid rgba(var(--ink), 0.08); }
-  .contact-details > div:nth-child(odd) { border-right: 1px solid rgba(var(--ink), 0.08); }
-  .contact-details > div:nth-last-child(-n+2) { border-bottom: 0; }
+  /* E-mail over de volle breedte, daaronder Telefoon | WhatsApp */
+  .contact-details > div:first-child { grid-column: 1 / -1; border-bottom: 1px solid rgba(var(--ink), 0.08); }
+  .contact-details > div:nth-child(2) { border-right: 1px solid rgba(var(--ink), 0.08); }
 }

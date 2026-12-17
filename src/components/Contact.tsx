@@ -165,7 +165,6 @@ export default function Contact() {
           className="mt-12 md:mt-16 grid grid-cols-2 sm:flex sm:flex-row sm:items-center sm:justify-center sm:gap-8 contact-details glass-panel px-3 py-2 sm:px-10 sm:py-6"
         >
           {[
-            { label: "Adres", value: "Den Haag, NL" },
             { label: "E-mail", value: "info@fcproduction.nl", href: "mailto:info@fcproduction.nl" },
             { label: "Telefoon", value: "+31 6 16 05 72 28", href: "tel:+31616057228" },
             { label: "WhatsApp", value: "Stuur een bericht", href: "https://wa.me/31616057228" },

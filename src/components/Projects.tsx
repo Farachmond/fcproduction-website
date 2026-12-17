@@ -2,6 +2,14 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { createPortal } from "react-dom";
+
+/* Modals buiten de sectie renderen, zodat ze boven alles staan en hun eigen donkere stijl houden */
+function Portal({ children }: { children: React.ReactNode }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted ? createPortal(children, document.body) : null;
+}
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(false);
@@ -119,7 +127,7 @@ export default function Projects() {
   const isMobile = useIsMobile();
 
   return (
-    <section id="projects" ref={ref} className="relative py-24 md:py-32 overflow-hidden" style={{ background: "var(--bg)" }}>
+    <section id="projects" ref={ref} data-watermark="FCPRODUCTION" className="theme-light relative py-24 md:py-32 overflow-hidden" style={{ background: "var(--bg)" }}>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Header */}
@@ -132,14 +140,14 @@ export default function Projects() {
       </div>
 
       {/* Photo marquee */}
-      <div className="mb-16 md:mb-20">
+      <div className="glass-panel mx-4 md:mx-12 max-w-[1400px] xl:mx-auto py-10 md:py-14 mb-10 md:mb-14">
         <div className="px-6 lg:px-12 max-w-7xl mx-auto">
           <p className="section-label mb-3 md:mb-6 text-center">Fotografie</p>
           <h3 className="text-white font-black uppercase text-center mb-8 md:mb-12" style={{ fontSize: "clamp(2rem, 6vw, 5rem)", lineHeight: 0.9, letterSpacing: "-0.02em" }}>Foto's</h3>
         </div>
         <Marquee3D speed={isMobile ? 20 : 25} isMobile={isMobile}>
           {[...photos, ...photos].map((photo, i) => (
-            <div key={i} className="flex-shrink-0 aspect-square overflow-hidden rounded-sm relative"
+            <div key={i} className="flex-shrink-0 aspect-square overflow-hidden rounded-2xl relative shadow-lg"
               style={{ width: isMobile ? "160px" : "288px" }}>
               <Image src={photo.src} alt={photo.alt} width={400} height={400} className="w-full h-full object-cover" draggable={false} />
               <div
@@ -154,7 +162,7 @@ export default function Projects() {
       </div>
 
       {/* Video marquee */}
-      <div className="mb-12">
+      <div className="glass-panel mx-4 md:mx-12 max-w-[1400px] xl:mx-auto py-10 md:py-14 mb-12">
         <div className="px-6 lg:px-12 max-w-7xl mx-auto">
           <p className="section-label mb-3 md:mb-6 text-center">Video</p>
           <h3 className="text-white font-black uppercase text-center mb-8 md:mb-12" style={{ fontSize: "clamp(2rem, 6vw, 5rem)", lineHeight: 0.9, letterSpacing: "-0.02em" }}>Films</h3>
@@ -163,7 +171,7 @@ export default function Projects() {
           {[...projects, ...projects].map((project, i) => (
             <div
               key={i}
-              className={`flex-shrink-0 aspect-[5/6] md:aspect-[3/4] relative overflow-hidden rounded-sm ${project.video || project.instagram || project.tiktok ? "cursor-pointer" : "cursor-default"}`}
+              className={`keep-dark flex-shrink-0 aspect-[5/6] md:aspect-[3/4] relative overflow-hidden rounded-2xl shadow-lg ${project.video || project.instagram || project.tiktok ? "cursor-pointer" : "cursor-default"}`}
               style={{ width: isMobile ? "165px" : "256px" }}
               onClick={() => {
                 if (project.video) setActiveVideo(project.video);
@@ -180,13 +188,14 @@ export default function Projects() {
       {/* CTA */}
       <div className="text-center mt-4 px-6">
         <a href="#contact"
-          className="inline-flex items-center px-8 py-4 text-xs font-semibold tracking-widest uppercase transition-all duration-300 border"
-          style={{ color: "rgba(255,255,255,0.5)", borderColor: "rgba(255,255,255,0.15)" }}
-          onMouseEnter={(e) => { const el = e.currentTarget; el.style.borderColor = "rgba(255,255,255,0.5)"; el.style.color = "#fff"; }}
-          onMouseLeave={(e) => { const el = e.currentTarget; el.style.borderColor = "rgba(255,255,255,0.15)"; el.style.color = "rgba(255,255,255,0.5)"; }}
+          className="rounded-full inline-flex items-center px-8 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
+          style={{ background: "rgb(var(--ink))", color: "rgb(var(--paper))", borderColor: "rgb(var(--ink))" }}
+          onMouseEnter={(e) => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = "rgb(var(--ink))"; }}
+          onMouseLeave={(e) => { const el = e.currentTarget; el.style.background = "rgb(var(--ink))"; el.style.color = "rgb(var(--paper))"; }}
         >Neem Contact Op</a>
       </div>
 
+      <Portal>
       {/* Video lightbox */}
       <AnimatePresence>
         {activeVideo && <VideoModal src={activeVideo} onClose={() => setActiveVideo(null)} />}
@@ -201,6 +210,7 @@ export default function Projects() {
       <AnimatePresence>
         {activePhoto && <PhotoModal src={activePhoto} onClose={() => setActivePhoto(null)} />}
       </AnimatePresence>
+      </Portal>
     </section>
   );
 }

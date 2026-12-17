@@ -325,25 +325,55 @@ function Marquee3D({ children, speed = 30, reverse = false, isMobile = false, no
   children: React.ReactNode; speed?: number; reverse?: boolean; isMobile?: boolean; no3dOnMobile?: boolean;
 }) {
   const flat = isMobile && no3dOnMobile;
+  const rowRef = useRef<HTMLDivElement>(null);
+  const thumbRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  /* Scrollbalkje: volgt live de positie van de rij (ook als die stilstaat bij hover) */
+  useEffect(() => {
+    const row = rowRef.current, thumb = thumbRef.current, wrap = wrapRef.current;
+    if (!row || !thumb || !wrap) return;
+    let raf = 0, visible = false;
+    const tick = () => {
+      if (visible) {
+        const m = new DOMMatrixReadOnly(getComputedStyle(row).transform);
+        const loop = row.scrollWidth / 2;
+        const p = loop > 0 ? Math.min(1, Math.max(0, -m.m41 / loop)) : 0;
+        thumb.style.left = `${p * 75}%`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    io.observe(wrap);
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); };
+  }, []);
+
   return (
-    <div style={{
-      overflow: "hidden",
-      perspective: flat ? undefined : "800px",
-      maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
-      WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
-    }}>
-      <div style={flat ? {} : { transform: "rotateX(8deg)", transformOrigin: "center center" }}>
-        <div
-          className="flex gap-3 w-max py-3"
-          style={{
-            animation: `marquee ${speed}s linear infinite ${reverse ? "reverse" : ""}`,
-            willChange: "transform",
-          }}
-          onMouseEnter={(e) => { if (!isMobile) e.currentTarget.style.animationPlayState = "paused"; }}
-          onMouseLeave={(e) => { if (!isMobile) e.currentTarget.style.animationPlayState = "running"; }}
-        >
-          {children}
+    <div ref={wrapRef}>
+      <div style={{
+        overflow: "hidden",
+        perspective: flat ? undefined : "800px",
+        maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
+        WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
+      }}>
+        <div style={flat ? {} : { transform: "rotateX(8deg)", transformOrigin: "center center" }}>
+          <div
+            ref={rowRef}
+            className="flex gap-3 w-max py-3"
+            style={{
+              animation: `marquee ${speed}s linear infinite ${reverse ? "reverse" : ""}`,
+              willChange: "transform",
+            }}
+            onMouseEnter={(e) => { if (!isMobile) e.currentTarget.style.animationPlayState = "paused"; }}
+            onMouseLeave={(e) => { if (!isMobile) e.currentTarget.style.animationPlayState = "running"; }}
+          >
+            {children}
+          </div>
         </div>
+      </div>
+      <div className="marquee-track mx-auto mt-6 md:mt-8" aria-hidden="true">
+        <div ref={thumbRef} className="marquee-thumb" />
       </div>
     </div>
   );

@@ -233,6 +233,22 @@ img {
 }
 .theme-light .keep-dark .text-white { color: #fff; }
 .theme-light .glass-panel .section-label { color: rgba(var(--ink), 0.55); }
+.marquee-track {
+  position: relative;
+  width: min(60%, 320px);
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(var(--ink), 0.1);
+  overflow: hidden;
+}
+.marquee-thumb {
+  position: absolute;
+  top: 0; left: 0;
+  width: 25%;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(var(--ink), 0.7);
+}
 .glass-photo { box-shadow: 0 40px 80px -35px rgba(0,0,0,0.55); }
 .theme-light ::selection { background: rgb(var(--ink)); color: rgb(var(--paper)); }
 /* Bokeh-gloed is gemaakt voor zwart; op licht uit */

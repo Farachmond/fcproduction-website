@@ -140,7 +140,7 @@ export default function Projects() {
       </div>
 
       {/* Photo marquee */}
-      <div className="glass-panel mx-4 md:mx-12 min-[1500px]:mx-auto min-[1500px]:max-w-[1400px] py-10 md:py-14 mb-10 md:mb-14">
+      <div className="glass-panel mx-auto w-[calc(100%-2rem)] md:w-[calc(100%-6rem)] max-w-[1400px] py-10 md:py-14 mb-10 md:mb-14">
         <div className="px-6 lg:px-12 max-w-7xl mx-auto">
           <p className="section-label mb-3 md:mb-6 text-center">Fotografie</p>
           <h3 className="text-white font-black uppercase text-center mb-8 md:mb-12" style={{ fontSize: "clamp(2rem, 6vw, 5rem)", lineHeight: 0.9, letterSpacing: "-0.02em" }}>Foto's</h3>
@@ -167,7 +167,7 @@ export default function Projects() {
       </div>
 
       {/* Video marquee */}
-      <div className="glass-panel mx-4 md:mx-12 min-[1500px]:mx-auto min-[1500px]:max-w-[1400px] py-10 md:py-14 mb-12">
+      <div className="glass-panel mx-auto w-[calc(100%-2rem)] md:w-[calc(100%-6rem)] max-w-[1400px] py-10 md:py-14 mb-12">
         <div className="px-6 lg:px-12 max-w-7xl mx-auto">
           <p className="section-label mb-3 md:mb-6 text-center">Video</p>
           <h3 className="text-white font-black uppercase text-center mb-8 md:mb-12" style={{ fontSize: "clamp(2rem, 6vw, 5rem)", lineHeight: 0.9, letterSpacing: "-0.02em" }}>Films</h3>

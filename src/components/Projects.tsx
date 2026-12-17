@@ -107,17 +107,17 @@ const projects = [
   },
 ];
 
-const photos: { src: string; alt: string; title: string; label: string; position?: string; ratio?: string }[] = [
+const photos: { src: string; alt: string; title: string; label: string; position?: string; ratio?: number }[] = [
   { src: "/photos/img_0557.jpg", alt: "Bruidspaar tussen de hortensia's", title: "Trouwshoot", label: "Bruiloft" },
   { src: "/photos/398a9854.jpg", alt: "Zwart-wit portret met koptelefoon", title: "Studio portret", label: "Portret · Zwart-wit" },
-  { src: "/photos/zakelijk-portret-1-v2.jpg", alt: "Zakelijk portret in bruin jasje", title: "Zakelijk portret", label: "Portret · Studio", position: "top", ratio: "2 / 3" },
+  { src: "/photos/zakelijk-portret-1-v2.jpg", alt: "Zakelijk portret in bruin jasje", title: "Zakelijk portret", label: "Portret · Studio", position: "top", ratio: 2 / 3 },
   { src: "/photos/facu-2025-09-17-066.jpg", alt: "Danser in beweging", title: "In beweging", label: "Creatief · Lange sluitertijd" },
   { src: "/photos/398a9840.jpg", alt: "Low-key portret met zijlicht", title: "Low-key portret", label: "Portret · Studio" },
-  { src: "/photos/zakelijk-portret-2-v2.jpg", alt: "Zakelijk portret in geruit colbert", title: "Zakelijk portret", label: "Portret · Studio", position: "top", ratio: "2 / 3" },
+  { src: "/photos/zakelijk-portret-2-v2.jpg", alt: "Zakelijk portret in geruit colbert", title: "Zakelijk portret", label: "Portret · Studio", position: "top", ratio: 2 / 3 },
   { src: "/photos/img_0633.jpg", alt: "Oude pick-up in een kleurrijke straat", title: "Straatbeeld", label: "Straatfotografie" },
-  { src: "/photos/babyshoot-1.jpg", alt: "Baby met koksmuts, taartje en roze ballon", title: "Babyshoot", label: "Baby · Studio", ratio: "3 / 4" },
+  { src: "/photos/babyshoot-1.jpg", alt: "Baby met koksmuts, taartje en roze ballon", title: "Babyshoot", label: "Baby · Studio", ratio: 3 / 4 },
   { src: "/photos/398a9865.jpg", alt: "Portret in grijze hoodie", title: "Studio portret", label: "Portret · Studio" },
-  { src: "/photos/zakelijk-portret-3-v2.jpg", alt: "Zakelijk portret met bril en bordeauxrode stropdas", title: "Zakelijk portret", label: "Portret · Studio", position: "top", ratio: "2 / 3" },
+  { src: "/photos/zakelijk-portret-3-v2.jpg", alt: "Zakelijk portret met bril en bordeauxrode stropdas", title: "Zakelijk portret", label: "Portret · Studio", position: "top", ratio: 2 / 3 },
   { src: "/photos/facu-2025-09-17-055.jpg", alt: "Portret in beweging met koptelefoon", title: "In beweging", label: "Creatief · Lange sluitertijd" },
   { src: "/photos/398a9850.jpg", alt: "Zwart-wit portret met hard licht", title: "Zwart-wit portret", label: "Portret · Zwart-wit" },
 ];
@@ -149,25 +149,15 @@ export default function Projects() {
           <p className="section-label mb-3 md:mb-6 text-center">Fotografie</p>
           <h3 className="text-white font-black uppercase text-center mb-8 md:mb-12" style={{ fontSize: "clamp(2rem, 6vw, 5rem)", lineHeight: 0.9, letterSpacing: "-0.02em" }}>Foto's</h3>
         </div>
-        <Marquee3D speed={isMobile ? 27 : 34} isMobile={isMobile}>
-          {[...photos, ...photos].map((photo, i) => (
-            <div key={i} className="flex-shrink-0 overflow-hidden rounded-2xl relative shadow-lg"
-              style={{ height: isMobile ? "160px" : "288px", aspectRatio: photo.ratio ?? "1 / 1" }}>
-              <Image src={photo.src} alt={photo.alt} width={400} height={400} className="w-full h-full object-cover" style={{ objectPosition: photo.position }} draggable={false} />
-              <div className="absolute inset-x-0 bottom-0 pointer-events-none p-3 md:p-5 pt-12 md:pt-16"
-                style={{ background: "linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0))" }}>
-                <p className="tracking-widest uppercase mb-1" style={{ color: "rgba(255,255,255,0.6)", fontSize: isMobile ? "0.5rem" : "0.6rem" }}>{photo.label}</p>
-                <p className="font-bold" style={{ color: "#fff", fontSize: isMobile ? "0.75rem" : "1.05rem", lineHeight: 1.2 }}>{photo.title}</p>
-              </div>
-              <div
-                className="absolute inset-0 z-10 cursor-pointer"
-                onClick={() => setActivePhoto(photo.src)}
-                onContextMenu={(e) => e.preventDefault()}
-                style={{ WebkitTouchCallout: "none", userSelect: "none" } as React.CSSProperties}
-              />
-            </div>
-          ))}
-        </Marquee3D>
+        {isMobile ? (
+          <SwipeMarquee speed={30}>
+            {photos.map((photo) => <PhotoCard key={photo.src} photo={photo} height={160} onOpen={setActivePhoto} />)}
+          </SwipeMarquee>
+        ) : (
+          <Marquee3D speed={34}>
+            {[...photos, ...photos].map((photo, i) => <PhotoCard key={i} photo={photo} height={288} onOpen={setActivePhoto} />)}
+          </Marquee3D>
+        )}
       </div>
 
       {/* Video marquee */}
@@ -221,6 +211,113 @@ export default function Projects() {
       </AnimatePresence>
       </Portal>
     </section>
+  );
+}
+
+function PhotoCard({ photo, height, onOpen }: { photo: typeof photos[0]; height: number; onOpen: (src: string) => void }) {
+  const small = height < 200;
+  return (
+    <div className="flex-shrink-0 overflow-hidden rounded-2xl relative shadow-lg"
+      style={{ height, width: Math.round(height * (photo.ratio ?? 1)) }}>
+      {/* Direct laden: lazy loading geeft lege vakken in een bewegende balk */}
+      <Image src={photo.src} alt={photo.alt} fill sizes={`${height}px`} loading="eager"
+        style={{ objectFit: "cover", objectPosition: photo.position }} draggable={false} />
+      <div className={`absolute inset-x-0 bottom-0 pointer-events-none ${small ? "p-3 pt-12" : "p-5 pt-16"}`}
+        style={{ background: "linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0))" }}>
+        <p className="tracking-widest uppercase mb-1" style={{ color: "rgba(255,255,255,0.6)", fontSize: small ? "0.5rem" : "0.6rem" }}>{photo.label}</p>
+        <p className="font-bold" style={{ color: "#fff", fontSize: small ? "0.75rem" : "1.05rem", lineHeight: 1.2 }}>{photo.title}</p>
+      </div>
+      <div
+        className="absolute inset-0 z-10 cursor-pointer"
+        onClick={() => onOpen(photo.src)}
+        onContextMenu={(e) => e.preventDefault()}
+        style={{ WebkitTouchCallout: "none", userSelect: "none" } as React.CSSProperties}
+      />
+    </div>
+  );
+}
+
+/* Telefoon: balk die vanzelf doorloopt en waar je met je vinger doorheen kunt vegen */
+function SwipeMarquee({ children, speed }: { children: React.ReactNode; speed: number }) {
+  const viewport = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const group = useRef<HTMLDivElement>(null);
+  const m = useRef({ pos: 0, velocity: 0, down: false, moved: false, startX: 0, x: 0, t: 0 });
+
+  useEffect(() => {
+    const view = viewport.current;
+    if (!view) return;
+    const s = m.current;
+    let frame = 0;
+    let last = 0;
+    const tick = (now: number) => {
+      const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+      last = now;
+      if (!s.down) {
+        s.pos += (speed + s.velocity) * dt;
+        s.velocity = Math.abs(s.velocity) < 5 ? 0 : s.velocity * Math.exp(-dt * 3);
+      }
+      const width = group.current?.offsetWidth ?? 0;
+      if (width && track.current) {
+        s.pos = ((s.pos % width) + width) % width;
+        track.current.style.transform = `translate3d(${-s.pos}px, 0, 0)`;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    // Alleen bewegen zolang de balk in beeld is
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (entry.isIntersecting) frame = requestAnimationFrame(tick);
+    });
+    observer.observe(view);
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); };
+  }, [speed]);
+
+  const end = (e: React.PointerEvent) => {
+    const s = m.current;
+    if (!s.down) return;
+    s.down = false;
+    if (!s.moved || e.timeStamp - s.t > 80) s.velocity = 0;
+  };
+
+  return (
+    <div
+      ref={viewport}
+      className="overflow-hidden"
+      style={{
+        touchAction: "pan-y",
+        maskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
+        WebkitMaskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
+      }}
+      onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        Object.assign(m.current, { down: true, moved: false, velocity: 0, startX: e.clientX, x: e.clientX, t: e.timeStamp });
+      }}
+      onPointerMove={(e) => {
+        const s = m.current;
+        if (!s.down) return;
+        if (!s.moved) {
+          if (Math.abs(e.clientX - s.startX) < 8) return;
+          s.moved = true;
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }
+        const dx = s.x - e.clientX;
+        const dt = Math.max(e.timeStamp - s.t, 1) / 1000;
+        s.pos += dx;
+        s.velocity = Math.max(-2000, Math.min(2000, s.velocity * 0.6 + (dx / dt) * 0.4));
+        s.x = e.clientX;
+        s.t = e.timeStamp;
+      }}
+      onPointerUp={end}
+      onPointerCancel={end}
+      onClickCapture={(e) => { if (m.current.moved) { e.stopPropagation(); m.current.moved = false; } }}
+    >
+      <div ref={track} className="flex w-max py-3">
+        <div ref={group} className="flex gap-3 pr-3">{children}</div>
+        <div className="flex gap-3 pr-3" aria-hidden="true">{children}</div>
+      </div>
+    </div>
   );
 }
 

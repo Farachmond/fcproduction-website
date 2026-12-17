@@ -93,7 +93,7 @@ export default function Contact() {
           <button
             type="button"
             onClick={handleQuickConnect}
-            className="shrink-0 whitespace-nowrap px-4 md:px-6 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
+            className="rounded-full shrink-0 whitespace-nowrap px-4 md:px-6 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
             style={{ background: "rgb(var(--ink))", color: "rgb(var(--paper))", borderColor: "rgb(var(--ink))" }}
             onMouseEnter={(e) => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = "rgb(var(--ink))"; }}
             onMouseLeave={(e) => { const el = e.currentTarget; el.style.background = "rgb(var(--ink))"; el.style.color = "rgb(var(--paper))"; }}
@@ -123,7 +123,7 @@ export default function Contact() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.5 }}
             onSubmit={handleSubmit}
-            className="space-y-4 text-left"
+            className="glass-panel p-5 sm:p-8 space-y-4 text-left"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label="Naam" value={form.name} onChange={(v) => setForm({ ...form, name: v })} required />
@@ -142,7 +142,7 @@ export default function Contact() {
             />
             <button type="submit"
               disabled={sending}
-              className="w-full flex items-center justify-center gap-3 px-8 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
+              className="rounded-full w-full flex items-center justify-center gap-3 px-8 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
               style={{ background: sending ? "transparent" : "rgb(var(--ink))", color: sending ? "rgba(var(--ink),0.5)" : "rgb(var(--paper))", borderColor: "rgb(var(--ink))", cursor: sending ? "not-allowed" : "pointer" }}
               onMouseEnter={(e) => { if (!sending) { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = "rgb(var(--ink))"; } }}
               onMouseLeave={(e) => { if (!sending) { const el = e.currentTarget; el.style.background = "rgb(var(--ink))"; el.style.color = "rgb(var(--paper))"; } }}
@@ -162,7 +162,7 @@ export default function Contact() {
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.8 }}
-          className="mt-12 md:mt-16 grid grid-cols-2 sm:flex sm:flex-row sm:items-center sm:justify-center sm:gap-8 contact-details"
+          className="mt-12 md:mt-16 grid grid-cols-2 sm:flex sm:flex-row sm:items-center sm:justify-center sm:gap-8 contact-details glass-panel px-3 py-2 sm:px-10 sm:py-6"
         >
           {[
             { label: "Adres", value: "Den Haag, NL" },

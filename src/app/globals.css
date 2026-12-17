@@ -194,11 +194,11 @@ img {
 .theme-light {
   --ink: 14, 14, 14;
   --paper: 250, 249, 246;
-  --bg: #f4f2ee;
-  --bg-secondary: #f4f2ee;
+  --bg: #dedede;
+  --bg-secondary: #dedede;
   --text: #0e0e0e;
-  --text-muted: #5f5d58;
-  --text-soft: #7a776f;
+  --text-muted: #4f4f4f;
+  --text-soft: #666666;
   --error: #b42318;
   color: #0e0e0e;
 }
@@ -213,11 +213,25 @@ img {
 .theme-light .accent-white { accent-color: rgb(var(--ink)); }
 .theme-light .section-label { color: rgba(var(--ink), 0.55); }
 .theme-light .glass-card {
-  background: #ffffff;
-  border: 1px solid rgba(var(--ink), 0.08);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  background: rgba(255,255,255,0.38);
+  border: 1px solid rgba(255,255,255,0.65);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
 }
+.theme-light input.glass-card { border-radius: 999px; }
+.theme-light textarea.glass-card { border-radius: 22px; }
+/* Matglazen paneel */
+.glass-panel {
+  position: relative;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.50) 0%, rgba(255,255,255,0.16) 100%);
+  border: 1px solid rgba(255,255,255,0.6);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  backdrop-filter: blur(28px) saturate(150%);
+  box-shadow: 0 30px 70px -30px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.75);
+}
+.glass-photo { box-shadow: 0 40px 80px -35px rgba(0,0,0,0.55); }
 .theme-light ::selection { background: rgb(var(--ink)); color: rgb(var(--paper)); }
 /* Bokeh-gloed is gemaakt voor zwart; op licht uit */
 .theme-light .bokeh-a, .theme-light .bokeh-b, .theme-light .bokeh-c { display: none; }
@@ -231,11 +245,13 @@ img {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 60% at 12% 0%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 60%),
-    radial-gradient(ellipse 60% 55% at 95% 100%, rgba(214,206,192,0.55) 0%, rgba(214,206,192,0) 65%),
-    radial-gradient(ellipse 45% 40% at 85% 15%, rgba(232,226,215,0.6) 0%, rgba(232,226,215,0) 70%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: auto, auto, auto, 200px 200px;
+    radial-gradient(ellipse 38% 30% at 18% 28%, rgba(18,18,18,0.30) 0%, rgba(18,18,18,0) 70%),
+    radial-gradient(ellipse 34% 32% at 86% 72%, rgba(18,18,18,0.22) 0%, rgba(18,18,18,0) 70%),
+    radial-gradient(ellipse 50% 40% at 62% 8%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 45% 35% at 10% 95%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 70%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #e4e4e4 0%, #d2d2d2 55%, #c6c6c6 100%);
+  background-size: auto, auto, auto, auto, 200px 200px, auto;
 }
 .theme-light[data-watermark]::after {
   content: attr(data-watermark);
@@ -267,19 +283,19 @@ img {
 .fade-to-light {
   margin-bottom: calc(var(--blend) * -1);
   background: linear-gradient(to bottom,
-    #080808 0%, #121211 10%, #2a2927 22%, #55534f 36%,
-    #8d8a85 50%, #bfbcb6 63%, #e3e0da 74%, rgba(244,242,238,0.9) 80%, rgba(244,242,238,0) 100%);
+    #080808 0%, #121212 10%, #2a2a2a 22%, #545454 36%,
+    #8a8a8a 50%, #b6b6b6 63%, #d6d6d6 74%, rgba(228,228,228,0.9) 80%, rgba(228,228,228,0) 100%);
 }
 .fade-to-dark {
   margin-top: calc(var(--blend) * -1);
   background: linear-gradient(to bottom,
-    rgba(244,242,238,0) 0%, rgba(244,242,238,0.9) 20%, #e3e0da 26%, #bfbcb6 37%, #8d8a85 50%,
-    #55534f 64%, #2a2927 78%, #141413 90%, #0d0d0d 100%);
+    rgba(198,198,198,0) 0%, rgba(198,198,198,0.9) 20%, #b4b4b4 28%, #8a8a8a 42%,
+    #545454 58%, #2a2a2a 74%, #141414 88%, #0d0d0d 100%);
 }
 
 /* Contactgegevens op de telefoon: nette 2x2-tabel met dunne lijnen */
 @media (max-width: 639px) {
-  .contact-details { border-top: 1px solid rgba(var(--ink), 0.08); }
   .contact-details > div { border-bottom: 1px solid rgba(var(--ink), 0.08); }
   .contact-details > div:nth-child(odd) { border-right: 1px solid rgba(var(--ink), 0.08); }
+  .contact-details > div:nth-last-child(-n+2) { border-bottom: 0; }
 }

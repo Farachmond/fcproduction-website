@@ -45,7 +45,7 @@ export default function About() {
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
             className="relative"
           >
-            <div className="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden" style={{ background: "#111" }}>
+            <div className="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden rounded-[28px] glass-photo" style={{ background: "#111" }}>
               <Image
                 src="/about-photo.jpg"
                 alt="Farachmond"
@@ -60,7 +60,7 @@ export default function About() {
               }} />
             </div>
             {/* Offset border */}
-            <div className="hidden md:block absolute -bottom-4 -right-4 w-full h-full border pointer-events-none"
+            <div className="hidden absolute -bottom-4 -right-4 w-full h-full border pointer-events-none"
               style={{ borderColor: "rgba(var(--ink),0.1)" }} />
           </motion.div>
 
@@ -69,6 +69,7 @@ export default function About() {
             initial={{ opacity: 0, x: 50 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+            className="glass-panel p-6 sm:p-8 md:p-12"
           >
             <h3 className="text-white font-black text-4xl sm:text-5xl md:text-6xl uppercase mb-6 md:mb-8" style={{ lineHeight: 0.9, letterSpacing: "-0.02em" }}>
               Creëren<br />
@@ -95,7 +96,7 @@ export default function About() {
               className="mt-6 md:mt-10"
             >
               <a href="#contact"
-                className="w-full sm:w-auto justify-center inline-flex items-center gap-3 px-8 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
+                className="rounded-full w-full sm:w-auto justify-center inline-flex items-center gap-3 px-8 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 border"
                 style={{ background: "rgb(var(--ink))", color: "rgb(var(--paper))", borderColor: "rgb(var(--ink))" }}
                 onMouseEnter={(e) => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = "rgb(var(--ink))"; }}
                 onMouseLeave={(e) => { const el = e.currentTarget; el.style.background = "rgb(var(--ink))"; el.style.color = "rgb(var(--paper))"; }}

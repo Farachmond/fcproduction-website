@@ -109,16 +109,13 @@ const projects = [
 
 const photos: { src: string; alt: string; title: string; label: string; position?: string; ratio?: number }[] = [
   { src: "/photos/img_0557.jpg", alt: "Bruidspaar tussen de hortensia's", title: "Trouwshoot", label: "Bruiloft" },
-  { src: "/photos/398a9854.jpg", alt: "Zwart-wit portret met koptelefoon", title: "Studio portret", label: "Portret · Zwart-wit" },
   { src: "/photos/zakelijk-portret-1-v2.jpg", alt: "Zakelijk portret in bruin jasje", title: "Zakelijk portret", label: "Portret · Studio", position: "top", ratio: 2 / 3 },
-  { src: "/photos/facu-2025-09-17-066.jpg", alt: "Danser in beweging", title: "In beweging", label: "Creatief · Lange sluitertijd" },
   { src: "/photos/398a9840.jpg", alt: "Low-key portret met zijlicht", title: "Low-key portret", label: "Portret · Studio" },
   { src: "/photos/zakelijk-portret-2-v2.jpg", alt: "Zakelijk portret in geruit colbert", title: "Zakelijk portret", label: "Portret · Studio", position: "top", ratio: 2 / 3 },
   { src: "/photos/img_0633.jpg", alt: "Oude pick-up in een kleurrijke straat", title: "Straatbeeld", label: "Straatfotografie" },
   { src: "/photos/babyshoot-1.jpg", alt: "Baby met koksmuts, taartje en roze ballon", title: "Babyshoot", label: "Baby · Studio", ratio: 3 / 4 },
   { src: "/photos/398a9865.jpg", alt: "Portret in grijze hoodie", title: "Studio portret", label: "Portret · Studio" },
   { src: "/photos/zakelijk-portret-3-v2.jpg", alt: "Zakelijk portret met bril en bordeauxrode stropdas", title: "Zakelijk portret", label: "Portret · Studio", position: "top", ratio: 2 / 3 },
-  { src: "/photos/facu-2025-09-17-055.jpg", alt: "Portret in beweging met koptelefoon", title: "In beweging", label: "Creatief · Lange sluitertijd" },
   { src: "/photos/398a9850.jpg", alt: "Zwart-wit portret met hard licht", title: "Zwart-wit portret", label: "Portret · Zwart-wit" },
 ];
 

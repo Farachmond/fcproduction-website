@@ -242,6 +242,7 @@ function SwipeMarquee({ children, speed }: { children: React.ReactNode; speed: n
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const group = useRef<HTMLDivElement>(null);
+  const thumb = useRef<HTMLDivElement>(null);
   const m = useRef({ pos: 0, velocity: 0, down: false, moved: false, startX: 0, x: 0, t: 0 });
 
   useEffect(() => {
@@ -261,6 +262,7 @@ function SwipeMarquee({ children, speed }: { children: React.ReactNode; speed: n
       if (width && track.current) {
         s.pos = ((s.pos % width) + width) % width;
         track.current.style.transform = `translate3d(${-s.pos}px, 0, 0)`;
+        if (thumb.current) thumb.current.style.left = `${(s.pos / width) * 75}%`;
       }
       frame = requestAnimationFrame(tick);
     };
@@ -316,6 +318,9 @@ function SwipeMarquee({ children, speed }: { children: React.ReactNode; speed: n
       <div ref={track} className="flex w-max py-3">
         <div ref={group} className="flex gap-3 pr-3">{children}</div>
         <div className="flex gap-3 pr-3" aria-hidden="true">{children}</div>
+      </div>
+      <div className="marquee-track mx-auto mt-6" aria-hidden="true">
+        <div ref={thumb} className="marquee-thumb" />
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { PORTAL_URL } from "./Nav";
 
 const socials = [
   {
@@ -40,6 +41,9 @@ export default function Footer() {
         <div className="flex flex-col items-center gap-2 text-center">
           <p className="section-label">© {year} Farachmond. Alle rechten voorbehouden.</p>
           <p className="section-label" style={{ color: "rgba(255,255,255,0.4)" }}>KvK 42227804</p>
+          <a href={PORTAL_URL} className="section-label transition-colors duration-300 hover:!text-white" style={{ color: "rgba(255,255,255,0.4)" }}>
+            Klantenportaal →
+          </a>
         </div>
         <div className="flex items-center gap-5">
           {socials.map((s) => (

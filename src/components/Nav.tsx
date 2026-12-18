@@ -9,7 +9,8 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
-export const PORTAL_URL = "https://portal.fcproduction.nl/login";
+// Coming soon-pagina; wordt "https://portal.fcproduction.nl/login" zodra het portaal live is
+export const PORTAL_URL = "/portaal";
 
 const contactItems = [
   {
@@ -106,7 +107,7 @@ export default function Nav() {
         </motion.a>
 
         {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-10">
+        <ul className="hidden md:flex items-center gap-6 lg:gap-10 whitespace-nowrap">
           {links.map((l) => (
             <li key={l.href}>
               <a href={l.href}
@@ -121,12 +122,13 @@ export default function Nav() {
           ))}
           <li>
             <a href={PORTAL_URL}
-              className="text-xs tracking-[0.25em] uppercase font-medium px-5 py-2.5 transition-colors duration-300"
+              className="text-xs tracking-[0.25em] uppercase font-medium inline-block text-center whitespace-nowrap px-5 py-2.5 transition-colors duration-300"
               style={{ color: "#fff", border: "1px solid rgba(255,255,255,0.25)" }}
               onMouseEnter={(e) => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = "#000"; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#fff"; }}
             >
               Klantenportaal
+              <span className="block lg:inline mt-1 lg:mt-0 lg:ml-2 text-[9px] tracking-[0.2em] opacity-60">Coming soon</span>
             </a>
           </li>
         </ul>
@@ -159,6 +161,7 @@ export default function Nav() {
                 <motion.li key={l.label} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.07 }}>
                   <a href={l.href} onClick={() => setOpen(false)} className="text-2xl font-bold text-white/50 hover:text-white transition-colors">
                     {l.label}
+                    {l.href === PORTAL_URL && <span className="ml-3 text-[10px] tracking-[0.2em] uppercase font-medium align-middle">Coming soon</span>}
                   </a>
                 </motion.li>
               ))}

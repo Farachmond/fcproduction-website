@@ -9,8 +9,7 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
-// Coming soon-pagina; wordt "https://portal.fcproduction.nl/login" zodra het portaal live is
-export const PORTAL_URL = "/portaal";
+export const PORTAL_URL = "https://portal.fcproduction.nl/login";
 
 const contactItems = [
   {
@@ -128,7 +127,6 @@ export default function Nav() {
               onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#fff"; }}
             >
               Klantenportaal
-              <span className="block lg:inline mt-1 lg:mt-0 lg:ml-2 text-[9px] tracking-[0.2em] opacity-60">Coming soon</span>
             </a>
           </li>
         </ul>
@@ -161,7 +159,6 @@ export default function Nav() {
                 <motion.li key={l.label} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.07 }}>
                   <a href={l.href} onClick={() => setOpen(false)} className="text-2xl font-bold text-white/50 hover:text-white transition-colors">
                     {l.label}
-                    {l.href === PORTAL_URL && <span className="ml-3 text-[10px] tracking-[0.2em] uppercase font-medium align-middle">Coming soon</span>}
                   </a>
                 </motion.li>
               ))}

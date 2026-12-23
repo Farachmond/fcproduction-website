@@ -7,11 +7,11 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   compress: true,
-  // /portaal is nu een "coming soon"-pagina (src/app/portaal/page.tsx).
-  // Portaal live? Zet PORTAL_URL in Nav.tsx terug en stuur /portaal hier door naar het portaal.
+  // Kort adres naar het klantenportaal: fcproduction.nl/portaal
   async redirects() {
     return [
-      { source: "/portal", destination: "/portaal", permanent: false },
+      { source: "/portaal", destination: "https://portal.fcproduction.nl/login", permanent: false },
+      { source: "/portal", destination: "https://portal.fcproduction.nl/login", permanent: false },
     ];
   },
 };
